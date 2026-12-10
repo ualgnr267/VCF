@@ -18,12 +18,13 @@ III only exploits:
 - the **perceptual redundancy** (quantization over domains (space/color) where 
   we are not able to "see" the loss of information).
 
-It does not exploit the **temporal redundancy**: consecutive frames of a video
-are very similar (most of the scene is the same, only displaced by the motion
-of the objects or of the camera), but III encodes each frame as if it were the
-first one. Therefore, its rate is roughly the rate of a sequence of still
-images. For example, the first 32 frames of `mobile_352x288x30x420x300.mp4`
-encoded with the default pipeline need 2.50 bits/pixel for an RMSE of 14.45.
+It does not exploit the **temporal redundancy**: consecutive frames of
+a video are very similar (most of the scene is the same, only
+displaced by the motion of the objects or the motion of the camera),
+but III encodes each frame as if it were the first one. Therefore, its
+rate is roughly the rate of a sequence of still images. For example,
+the first 32 frames of `mobile_352x288x30x420x300.mp4` encoded with
+the default pipeline need 2.50 bits/pixel for an RMSE of 14.45.
 
 A codec that predicts each frame from the previous one and only encodes the
 prediction error (the **residue**) should need much fewer bits for the same
@@ -63,11 +64,11 @@ the ones of III (encoding the same sequence with different quantization steps).
 
 ## 4. Motion estimation and compensation (in the image domain)
 
-Motion estimation (ME) finds, for the current frame, where each region comes
-from in the reference frame. Motion compensation (MC) builds the prediction
-by copying those regions. Both are performed in the image domain, before the
-spatial transform. The residue (current frame minus prediction) is then
-encoded with the 2D pipeline.
+Motion estimation (ME) finds, for the current frame, where each region
+comes from in the reference frame. Motion compensation (MC) builds the
+prediction by "copying/refining" those regions. Both are performed in
+the image domain, before the spatial transform. The residue (current
+frame minus prediction) is then encoded with the 2D pipeline.
 
 ### 4.1. Block-based motion
 
@@ -146,8 +147,8 @@ possibilities and keep the one with the smallest `J = R + λ·D`:
 - **MVs and block sizes**, as explained above.
 - **Frame types** (I or P) and the GOP structure (some frames of the
     GOP can be I-type).
-- **Quantization step of each frame.** P-frames usually tolerate a larger step
-  than I-frames, because their quality propagates less.
+- **Quantization step of each frame.** P-frames usually tolerate a
+    larger step than I-frames, because their quality propagates less.
 
 To compute `J` for each candidate, the best option is to encode it
 with the **same pipeline that is going to be used** (`-T`, `-t`, `-a`,
